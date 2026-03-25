@@ -1,0 +1,25 @@
+# 依赖
+node_modules
+.pnpm-store
+
+# 构建产物
+frontend/dist
+server/dist
+
+# 开发文件
+.git
+.gitignore
+README.md
+start.bat
+start.ps1
+.vscode
+.idea
+
+# 日志
+*.log
+npm-debug.log*
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore

@@ -1,0 +1,30 @@
+{
+  "name": "todolist-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.12",
+    "vue-router": "^4.3.0",
+    "marked": "^12.0.0",
+    "axios": "^1.6.0",
+    "lucide-vue-next": "^0.378.0",
+    "dayjs": "^1.11.10"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.4",
+    "typescript": "5.3.3",
+    "vite": "^5.4.10",
+    "vue-tsc": "^2.1.8",
+    "tailwindcss": "3.4.17",
+    "tailwind-merge": "^2.5.5",
+    "tailwindcss-animate": "^1.0.7",
+    "postcss": "8.5.1",
+    "autoprefixer": "^10.4.20"
+  }
+}

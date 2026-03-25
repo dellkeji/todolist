@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #409EFF;
+    --primary-light: #66B1FF;
+    --primary-dark: #3A8EE6;
+    --bg: #F5F7FA;
+    --card: #FFFFFF;
+    --text-primary: #303133;
+    --text-regular: #606266;
+    --text-secondary: #909399;
+    --border: #EBEEF5;
+  }
+
+  /* 暗色模式 - 增强对比度 */
+  .dark {
+    --bg: #121212;
+    --card: #1E1E1E;
+    --text-primary: #F5F5F5;
+    --text-regular: #D4D4D4;
+    --text-secondary: #A0A0A0;
+    --border: #3D3D3D;
+  }
+
+  /* Tailwind 暗色模式颜色映射 */
+  .dark .text-text-primary { color: #F5F5F5 !important; }
+  .dark .text-text-regular { color: #D4D4D4 !important; }
+  .dark .text-text-secondary { color: #A0A0A0 !important; }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  body.dark {
+    background-color: #121212;
+    color: #F5F5F5;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C0C4CC;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #909399;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: #2d2d2d;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: #555;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:bg-primary-dark active:scale-95 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-text-regular px-4 py-2 rounded-lg font-medium border border-gray-200 transition-all duration-200 hover:border-primary hover:text-primary active:scale-95 cursor-pointer;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-bg-dark-card text-text-dark-regular border-border-dark hover:border-primary hover:text-primary;
+  }
+
+  .btn-danger {
+    @apply bg-white text-danger px-4 py-2 rounded-lg font-medium border border-gray-200 transition-all duration-200 hover:bg-red-50 hover:border-danger active:scale-95 cursor-pointer;
+  }
+
+  .dark .btn-danger {
+    @apply bg-bg-dark-card text-danger border-border-dark hover:bg-red-900/20;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100;
+  }
+
+  .dark .card {
+    @apply bg-bg-dark-card border-border-dark;
+  }
+
+  .input-base {
+    @apply w-full px-3 py-2 rounded-lg border border-gray-200 text-text-primary outline-none transition-all duration-200 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 bg-white;
+  }
+
+  .dark .input-base {
+    @apply bg-bg-dark-card border-border-dark text-text-dark-primary;
+  }
+
+  .tag-completed {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700;
+  }
+
+  .tag-pending {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-text-secondary;
+  }
+
+  .dark .tag-pending {
+    @apply bg-gray-700 text-text-dark-secondary;
+  }
+}
+
+/* Markdown 预览样式 */
+.markdown-preview {
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+
+.dark .markdown-preview {
+  color: #D4D4D4;
+}
+
+.markdown-preview h1, .markdown-preview h2, .markdown-preview h3 {
+  font-weight: 600;
+  margin: 0.8em 0 0.4em;
+  color: var(--text-primary);
+}
+
+.dark .markdown-preview h1,
+.dark .markdown-preview h2,
+.dark .markdown-preview h3 {
+  color: #F5F5F5;
+}
+
+.markdown-preview h1 { font-size: 1.5em; }
+.markdown-preview h2 { font-size: 1.25em; }
+.markdown-preview h3 { font-size: 1.1em; }
+
+.markdown-preview p {
+  margin: 0.5em 0;
+}
+
+.markdown-preview ul, .markdown-preview ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+
+.markdown-preview li {
+  margin: 0.25em 0;
+}
+
+.markdown-preview code {
+  background: var(--bg);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: #E6A23C;
+  font-family: 'Courier New', monospace;
+}
+
+.dark .markdown-preview code {
+  background: #404040;
+}
+
+.markdown-preview pre {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.75em 0;
+}
+
+.markdown-preview pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.markdown-preview blockquote {
+  border-left: 3px solid #409EFF;
+  padding-left: 1em;
+  color: var(--text-regular);
+  margin: 0.5em 0;
+  background: var(--bg);
+  border-radius: 0 4px 4px 0;
+  padding: 0.5em 1em;
+}
+
+.dark .markdown-preview blockquote {
+  background: #2d2d2d;
+}
+
+.markdown-preview hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1em 0;
+}
+
+.dark .markdown-preview hr {
+  border-top-color: #404040;
+}
+
+.markdown-preview strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dark .markdown-preview strong {
+  color: #F5F5F5;
+}
+
+.markdown-preview a {
+  color: #409EFF;
+  text-decoration: none;
+}
+
+.markdown-preview a:hover {
+  text-decoration: underline;
+}
+
+.markdown-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75em 0;
+}
+
+.markdown-preview th, .markdown-preview td {
+  border: 1px solid var(--border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+
+.dark .markdown-preview th,
+.dark .markdown-preview td {
+  border-color: #404040;
+}
+
+.markdown-preview th {
+  background: var(--bg);
+  font-weight: 600;
+}
+
+.dark .markdown-preview th {
+  background: #2d2d2d;
+}
